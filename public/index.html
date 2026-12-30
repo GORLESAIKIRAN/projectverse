@@ -101,6 +101,10 @@
       <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-300">
         <a href="#home" onclick="app.navigate('home')" class="nav-link px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Home</a>
         <a href="#projects" onclick="app.navigate('projects')" class="nav-link px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Projects</a>
+        <a href="#titles" onclick="app.navigate('titles')" class="nav-link px-3 py-2 rounded-lg text-cyan-300 hover:text-cyan-200 hover:bg-cyan-500/10 transition flex items-center gap-1.5">
+          <span>Titles</span>
+          <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black leading-none">1K+</span>
+        </a>
         <a href="#domains" onclick="app.navigate('domains')" class="nav-link px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Domains</a>
         <a href="#services" onclick="app.navigate('services')" class="nav-link px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Services</a>
         <a href="#poster" onclick="app.openPosterModal()" class="nav-link px-3 py-2 rounded-lg text-amber-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-1">
@@ -149,6 +153,10 @@
     <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-800 bg-[#090d16]/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-2">
       <a href="#home" onclick="app.navigate('home'); app.toggleMobileMenu();" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Home</a>
       <a href="#projects" onclick="app.navigate('projects'); app.toggleMobileMenu();" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Projects Explorer</a>
+      <a href="#titles" onclick="app.navigate('titles'); app.toggleMobileMenu();" class="flex items-center justify-between px-3 py-2 rounded-lg text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 font-semibold">
+        <span>Project Title Picker</span>
+        <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black">1,016+</span>
+      </a>
       <a href="#domains" onclick="app.navigate('domains'); app.toggleMobileMenu();" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Project Domains</a>
       <a href="#services" onclick="app.navigate('services'); app.toggleMobileMenu();" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Our Services</a>
       <a href="#about" onclick="app.navigate('about'); app.toggleMobileMenu();" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">About Us</a>
@@ -347,6 +355,37 @@
           <span id="modal-project-domain" class="text-xs px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 font-medium border border-purple-500/30">
             Multi-Domain
           </span>
+        </div>
+
+        <!-- Optional Quick Title Picker (Domain -> Project List) -->
+        <div class="rounded-xl border border-cyan-500/25 bg-slate-900/50 overflow-hidden">
+          <button type="button" onclick="window.titleExplorer && titleExplorer.toggleModalPicker()" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold text-cyan-300 hover:bg-cyan-500/10 transition">
+            <span class="flex items-center gap-2">
+              <i data-lucide="list-filter" class="w-3.5 h-3.5"></i>
+              <span>Choose / Change Title from 1,016+ Project List</span>
+            </span>
+            <i id="pv-modal-picker-chevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+          </button>
+          <div id="pv-modal-picker-panel" class="hidden p-3.5 pt-2 border-t border-slate-800 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">1. Select Domain</label>
+                <select id="pv-modal-domain-select" onchange="window.titleExplorer && titleExplorer.onModalDomainChange(this.value)" class="pv-te-select w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-cyan-400">
+                  <option value="">-- Select a Domain --</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Filter Keyword (Optional)</label>
+                <input type="text" id="pv-modal-title-filter" oninput="window.titleExplorer && titleExplorer.onModalTitleFilter(this.value)" placeholder="e.g. CNN, cancer, fraud..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-cyan-400">
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">2. Select Project Title</label>
+              <select id="pv-modal-title-select" disabled onchange="window.titleExplorer && titleExplorer.onModalTitleSelect(this.value)" class="pv-te-select w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-cyan-400 disabled:opacity-50">
+                <option value="">-- First select a domain above --</option>
+              </select>
+            </div>
+          </div>
         </div>
         <input type="hidden" id="form-project-id" name="project_id" value="">
         <input type="hidden" id="form-project-title" name="project_title" value="General Project Inquiry">
@@ -612,5 +651,6 @@
 
   <!-- Application Logic -->
   <script src="/js/app.js"></script>
+  <script src="/js/title-explorer.js"></script>
 </body>
 </html>

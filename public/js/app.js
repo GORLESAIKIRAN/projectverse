@@ -200,6 +200,11 @@ const app = {
       case 'home':
         main.innerHTML = this.renderHomeView();
         this.initHeroCodeAnimation();
+        if (window.titleExplorer) window.titleExplorer.mountHomeWidget();
+        break;
+      case 'titles':
+        main.innerHTML = window.titleExplorer ? window.titleExplorer.renderFullPage() : this.renderHomeView();
+        if (window.titleExplorer) window.titleExplorer.afterMount('full');
         break;
       case 'projects':
         main.innerHTML = this.renderProjectsView();
@@ -2482,6 +2487,7 @@ const app = {
     document.getElementById('form-project-id').value = '';
     document.getElementById('form-project-title').value = 'General Consultation';
     document.getElementById('form-domain-name').value = 'Multi-Domain';
+    if (window.titleExplorer) window.titleExplorer.resetModalPicker();
 
     // Autofill student data if logged in
     if (this.studentUser) {
