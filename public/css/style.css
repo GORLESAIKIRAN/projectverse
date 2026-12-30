@@ -186,10 +186,10 @@ code, pre, .font-mono {
 
 /* Title Explorer Enhancements */
 .pv-te-select {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-image: none;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
 }
 .pv-te-select::-ms-expand {
   display: none;
