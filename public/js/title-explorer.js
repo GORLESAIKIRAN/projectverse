@@ -269,10 +269,9 @@
                     <span>Step 1: Select Domain</span>
                   </label>
                   <div class="relative">
-                    <select id="pv-te-domain-${mode}" onchange="titleExplorer.setDomain('${mode}', this.value)" class="pv-te-select w-full appearance-none pl-4 pr-10 py-3 rounded-xl bg-slate-950 border border-cyan-500/40 text-white text-sm font-semibold focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition cursor-pointer">
+                    <select id="pv-te-domain-${mode}" onchange="titleExplorer.setDomain('${mode}', this.value)" class="w-full pl-4 pr-8 py-3 rounded-xl bg-slate-950 border border-cyan-500/40 text-white text-sm font-semibold focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition cursor-pointer">
                       <option value="">All Domains (Show Trending Picks)</option>
                     </select>
-                    <i data-lucide="chevron-down" class="w-4 h-4 text-cyan-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
                   </div>
                 </div>
 
@@ -292,12 +291,11 @@
                 <div class="md:col-span-3">
                   <label for="pv-te-sort-${mode}" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Sort By</label>
                   <div class="relative">
-                    <select id="pv-te-sort-${mode}" onchange="titleExplorer.setSort('${mode}', this.value)" class="pv-te-select w-full appearance-none pl-4 pr-10 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 text-sm font-semibold focus:outline-none focus:border-cyan-400 transition cursor-pointer">
+                    <select id="pv-te-sort-${mode}" onchange="titleExplorer.setSort('${mode}', this.value)" class="w-full pl-4 pr-8 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 text-sm font-semibold focus:outline-none focus:border-cyan-400 transition cursor-pointer">
                       <option value="recommended">Recommended</option>
                       <option value="id">List # Order</option>
                       <option value="az">A – Z</option>
                     </select>
-                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
                   </div>
                 </div>
               </div>
