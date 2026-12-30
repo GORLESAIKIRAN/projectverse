@@ -185,6 +185,15 @@ code, pre, .font-mono {
 }
 
 /* Title Explorer Enhancements */
+.pv-te-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+.pv-te-select::-ms-expand {
+  display: none;
+}
 .pv-te-select option {
   background-color: #0b1120;
   color: #f1f5f9;

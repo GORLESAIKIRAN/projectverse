@@ -42,9 +42,15 @@
     }
   }
 
+  function getApp() {
+    if (typeof app !== 'undefined' && app) return app;
+    return window.app || null;
+  }
+
   function toast(msg, type = 'info') {
-    if (window.app && typeof app.showToast === 'function') {
-      app.showToast(msg, type);
+    const a = getApp();
+    if (a && typeof a.showToast === 'function') {
+      a.showToast(msg, type);
     }
   }
 
@@ -271,7 +277,7 @@
                 </div>
 
                 <!-- Live Keyword Search -->
-                <div class="md:col-span-5">
+                <div class="md:col-span-4">
                   <label for="pv-te-search-${mode}" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
                     <i data-lucide="search" class="w-3.5 h-3.5"></i>
                     <span>Step 2: Filter by Keyword / Tech</span>
@@ -283,15 +289,15 @@
                 </div>
 
                 <!-- Sort Order -->
-                <div class="md:col-span-2">
+                <div class="md:col-span-3">
                   <label for="pv-te-sort-${mode}" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Sort By</label>
                   <div class="relative">
-                    <select id="pv-te-sort-${mode}" onchange="titleExplorer.setSort('${mode}', this.value)" class="pv-te-select w-full appearance-none pl-3 pr-8 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 text-xs font-semibold focus:outline-none focus:border-cyan-400 transition cursor-pointer">
+                    <select id="pv-te-sort-${mode}" onchange="titleExplorer.setSort('${mode}', this.value)" class="pv-te-select w-full appearance-none pl-4 pr-10 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 text-sm font-semibold focus:outline-none focus:border-cyan-400 transition cursor-pointer">
                       <option value="recommended">Recommended</option>
                       <option value="id">List # Order</option>
                       <option value="az">A – Z</option>
                     </select>
-                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"></i>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
                   </div>
                 </div>
               </div>
@@ -606,8 +612,9 @@
       this.state.full.chip = src.chip;
       this.state.full.sort = src.sort;
       this.state.full.limit = 24;
-      if (window.app && typeof app.navigate === 'function') {
-        app.navigate('titles');
+      const a = getApp();
+      if (a && typeof a.navigate === 'function') {
+        a.navigate('titles');
       }
     },
 
@@ -626,11 +633,12 @@
     // =====================================================
     selectForEnquiry(id) {
       const p = this.byId.get(id);
-      if (!p || !window.app) return;
+      const a = getApp();
+      if (!p || !a) return;
       const domName = this.domainBySlug.get(p.domain)?.name || 'Multi-Domain';
       const catName = CATEGORY_MAP[p.level] || 'Major Projects';
 
-      app.openInterestModal();
+      a.openInterestModal();
       this.applyTitleToModal(p.title, domName, catName, p.id);
     },
 
@@ -799,7 +807,8 @@
     },
 
     enquireShortlist() {
-      if (!this.shortlist.length || !window.app) return;
+      const a = getApp();
+      if (!this.shortlist.length || !a) return;
       const first = this.byId.get(this.shortlist[0]);
       const domName = first ? (this.domainBySlug.get(first.domain)?.name || 'Multi-Domain') : 'Multi-Domain';
       const summary = this.shortlist.length === 1 && first
@@ -807,7 +816,7 @@
         : `Shortlisted ${this.shortlist.length} Titles (see notes)`;
 
       this.closeShortlistModal();
-      app.openInterestModal();
+      a.openInterestModal();
       this.applyTitleToModal(summary, domName, 'Major Projects', null);
       const notes = document.getElementById('form-message');
       if (notes) {
@@ -939,4 +948,20 @@
   } else {
     titleExplorer.ensureLoaded();
   }
+
+  // Close interest/shortlist modals cleanly on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const sl = document.getElementById('pv-modal-shortlist');
+      if (sl && !sl.classList.contains('hidden')) {
+        titleExplorer.closeShortlistModal();
+        return;
+      }
+      const mi = document.getElementById('modal-interest');
+      const a = getApp();
+      if (mi && !mi.classList.contains('hidden') && a && typeof a.closeInterestModal === 'function') {
+        a.closeInterestModal();
+      }
+    }
+  });
 })();

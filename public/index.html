@@ -98,59 +98,59 @@
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-300">
-        <a href="#home" onclick="app.navigate('home')" class="nav-link px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Home</a>
-        <a href="#projects" onclick="app.navigate('projects')" class="nav-link px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Projects</a>
-        <a href="#titles" onclick="app.navigate('titles')" class="nav-link px-3 py-2 rounded-lg text-cyan-300 hover:text-cyan-200 hover:bg-cyan-500/10 transition flex items-center gap-1.5">
+      <nav class="hidden xl:flex items-center gap-0.5 text-[13px] font-medium text-slate-300 whitespace-nowrap">
+        <a href="#home" onclick="app.navigate('home')" class="nav-link px-2.5 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Home</a>
+        <a href="#projects" onclick="app.navigate('projects')" class="nav-link px-2.5 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Projects</a>
+        <a href="#titles" onclick="app.navigate('titles')" class="nav-link px-2.5 py-2 rounded-lg text-cyan-300 hover:text-cyan-200 hover:bg-cyan-500/10 transition flex items-center gap-1">
           <span>Titles</span>
-          <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black leading-none">1K+</span>
+          <span class="px-1 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black leading-none">1K+</span>
         </a>
-        <a href="#domains" onclick="app.navigate('domains')" class="nav-link px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Domains</a>
-        <a href="#services" onclick="app.navigate('services')" class="nav-link px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Services</a>
-        <a href="#poster" onclick="app.openPosterModal()" class="nav-link px-3 py-2 rounded-lg text-amber-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-1">
-          <i data-lucide="award" class="w-4 h-4"></i> Official Poster
+        <a href="#domains" onclick="app.navigate('domains')" class="nav-link px-2.5 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Domains</a>
+        <a href="#services" onclick="app.navigate('services')" class="nav-link px-2.5 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Services</a>
+        <a href="#poster" onclick="app.openPosterModal()" class="nav-link px-2.5 py-2 rounded-lg text-amber-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-1">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i> Poster
         </a>
-        <a href="#about" onclick="app.navigate('about')" class="nav-link px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">About Us</a>
-        <a href="#contact" onclick="app.navigate('contact')" class="nav-link px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Contact</a>
+        <a href="#about" onclick="app.navigate('about')" class="nav-link px-2.5 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">About</a>
+        <a href="#contact" onclick="app.navigate('contact')" class="nav-link px-2.5 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/50 transition">Contact</a>
       </nav>
 
       <!-- Right Header Actions -->
-      <div class="hidden sm:flex items-center gap-3">
+      <div class="hidden sm:flex items-center gap-2 whitespace-nowrap flex-shrink-0">
         
         <!-- WhatsApp Quick Link -->
-        <a href="https://wa.me/917989010109?text=Hi%20ProjectVerse%2C%20I%20am%20looking%20for%20a%20final%20year%20project%20for%20my%20college.%20Please%20guide%20me." target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-xs font-semibold flex items-center gap-2 transition">
+        <a href="https://wa.me/917989010109?text=Hi%20ProjectVerse%2C%20I%20am%20looking%20for%20a%20final%20year%20project%20for%20my%20college.%20Please%20guide%20me." target="_blank" class="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-xs font-semibold flex items-center gap-1.5 transition">
           <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
           <span>7989010109</span>
         </a>
 
         <!-- Student Auth Button -->
-        <button id="nav-student-btn" onclick="app.handleStudentNavAction()" class="px-3.5 py-2 rounded-xl bg-slate-800/70 border border-slate-700/80 text-slate-200 hover:text-white hover:border-slate-500 text-xs font-medium flex items-center gap-1.5 transition">
+        <button id="nav-student-btn" onclick="app.handleStudentNavAction()" class="px-3 py-2 rounded-xl bg-slate-800/70 border border-slate-700/80 text-slate-200 hover:text-white hover:border-slate-500 text-xs font-medium flex items-center gap-1.5 transition">
           <i data-lucide="user" class="w-3.5 h-3.5 text-cyan-400"></i>
           <span id="nav-student-text">Student Login</span>
         </button>
 
         <!-- Admin Portal Button -->
-        <button onclick="app.navigate('admin')" class="px-3 py-2 rounded-xl bg-purple-950/40 border border-purple-500/30 text-purple-300 hover:bg-purple-900/40 text-xs font-medium flex items-center gap-1.5 transition">
+        <button onclick="app.navigate('admin')" class="px-2.5 py-2 rounded-xl bg-purple-950/40 border border-purple-500/30 text-purple-300 hover:bg-purple-900/40 text-xs font-medium flex items-center gap-1.5 transition">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-purple-400"></i>
           <span id="nav-admin-text">Admin</span>
         </button>
 
         <!-- CTA "Submit Enquiry" -->
-        <button onclick="app.openInterestModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 text-xs font-bold shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 flex items-center gap-1.5 transition-all">
+        <button onclick="app.openInterestModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 text-xs font-bold shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 flex items-center gap-1.5 transition-all">
           <i data-lucide="send" class="w-3.5 h-3.5"></i>
           <span>Submit Enquiry</span>
         </button>
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <button onclick="app.toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-slate-800 text-slate-200 hover:text-white focus:outline-none">
+      <button onclick="app.toggleMobileMenu()" class="xl:hidden p-2 rounded-lg bg-slate-800 text-slate-200 hover:text-white focus:outline-none">
         <i data-lucide="menu" id="hamburger-icon" class="w-6 h-6"></i>
       </button>
 
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-800 bg-[#090d16]/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-2">
+    <div id="mobile-menu" class="hidden xl:hidden border-b border-slate-800 bg-[#090d16]/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-2">
       <a href="#home" onclick="app.navigate('home'); app.toggleMobileMenu();" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Home</a>
       <a href="#projects" onclick="app.navigate('projects'); app.toggleMobileMenu();" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Projects Explorer</a>
       <a href="#titles" onclick="app.navigate('titles'); app.toggleMobileMenu();" class="flex items-center justify-between px-3 py-2 rounded-lg text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 font-semibold">
@@ -323,12 +323,12 @@
   </div>
 
   <!-- Modal Container for Leads (I'm Interested Form) -->
-  <div id="modal-interest" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-    <div class="relative w-full max-w-2xl bg-[#090d16] border border-cyan-500/30 rounded-2xl shadow-2xl shadow-cyan-500/10 p-6 sm:p-8 my-8 overflow-hidden">
+  <div id="modal-interest" onclick="if (event.target === this) app.closeInterestModal()" class="fixed inset-0 z-50 hidden flex items-start justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-2xl bg-[#090d16] border border-cyan-500/30 rounded-2xl shadow-2xl shadow-cyan-500/10 p-6 sm:p-8 my-6 max-h-[calc(100vh-3rem)] overflow-y-auto">
       <div class="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
       
       <!-- Close button -->
-      <button onclick="app.closeInterestModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition">
+      <button type="button" aria-label="Close modal" onclick="app.closeInterestModal()" class="sticky top-0 float-right z-10 -mt-1 -mr-1 text-slate-300 hover:text-white p-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 transition">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
