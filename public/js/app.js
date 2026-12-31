@@ -1,4 +1,4 @@
-// PROJECTVERSE - Interactive Single Page Application Engine
+// GSK PROJECTVERSE - Interactive Single Page Application Engine
 // Production Grade Client Architecture
 
 const app = {
@@ -312,7 +312,7 @@ const app = {
                   <i data-lucide="phone-call" class="w-4 h-4 text-cyan-400"></i> Call: <strong class="text-white">7989010109</strong>
                 </a>
                 <span>•</span>
-                <a href="https://wa.me/917989010109?text=Hi%20ProjectVerse%2C%20I%20need%20a%20final%20year%20project." target="_blank" class="hover:text-emerald-400 flex items-center gap-1.5 transition">
+                <a href="https://wa.me/917989010109?text=Hi%20GSK%20ProjectVerse%2C%20I%20need%20a%20final%20year%20project." target="_blank" class="hover:text-emerald-400 flex items-center gap-1.5 transition">
                   <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> WhatsApp: <strong class="text-white">7989010109</strong>
                 </a>
               </div>
@@ -360,7 +360,7 @@ const app = {
                     <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
                     <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
                     <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
-                    <span class="text-xs text-slate-400 font-mono ml-2">projectverse_kernel.py</span>
+                    <span class="text-xs text-slate-400 font-mono ml-2">gsk_projectverse_kernel.py</span>
                   </div>
                   <span class="text-[10px] font-mono text-cyan-400 px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30">
                     STATUS: ONLINE
@@ -369,8 +369,8 @@ const app = {
 
                 <!-- Code Screen Content -->
                 <div class="p-5 font-mono text-xs text-slate-300 leading-relaxed bg-[#050811] min-h-[300px]">
-                  <div class="text-slate-500"># PROJECTVERSE Autonomous Model Pipeline</div>
-                  <div class="text-purple-400">import <span class="text-cyan-300">torch</span>, <span class="text-cyan-300">transformers</span>, <span class="text-cyan-300">projectverse</span></div>
+                  <div class="text-slate-500"># GSK PROJECTVERSE Autonomous Model Pipeline</div>
+                  <div class="text-purple-400">import <span class="text-cyan-300">torch</span>, <span class="text-cyan-300">transformers</span>, <span class="text-cyan-300">gsk_projectverse</span></div>
                   <div class="text-purple-400">from <span class="text-cyan-300">dataclasses</span> import <span class="text-yellow-300">ProjectConfig</span></div>
                   <br>
                   <div><span class="text-blue-400">class</span> <span class="text-yellow-300">StudentProject</span>:</div>
@@ -486,7 +486,7 @@ const app = {
           <div class="text-center max-w-3xl mx-auto mb-16">
             <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Complete Student Problem Solver</span>
             <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-white mt-1">
-              Why Final-Year Students Need PROJECTVERSE
+              Why Final-Year Students Need GSK PROJECTVERSE
             </h2>
             <p class="text-slate-400 text-sm mt-2">
               We understand the pressure and anxiety of final-year engineering and computer science evaluations.
@@ -621,7 +621,7 @@ const app = {
               WHAT YOU WILL GET
             </h2>
             <p class="text-slate-400 text-sm mt-2">
-              Every project enrolled with PROJECTVERSE includes this complete 5-part success kit:
+              Every project enrolled with GSK PROJECTVERSE includes this complete 5-part success kit:
             </p>
           </div>
 
@@ -701,7 +701,7 @@ const app = {
               </div>
             </div>
             <div class="flex gap-3">
-              <a href="https://wa.me/917989010109?text=Hi%20ProjectVerse%2C%20I%20want%20to%20enroll%20for%20my%20final%20year%20project." target="_blank" class="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg transition">
+              <a href="https://wa.me/917989010109?text=Hi%20GSK%20ProjectVerse%2C%20I%20want%20to%20enroll%20for%20my%20final%20year%20project." target="_blank" class="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg transition">
                 <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp 7989010109
               </a>
               <button onclick="app.openInterestModal()" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider transition">
@@ -783,7 +783,7 @@ const app = {
           <div class="rounded-3xl p-8 bg-gradient-to-r from-purple-950/40 via-indigo-950/40 to-slate-900 border border-purple-500/30 flex flex-col lg:flex-row items-center justify-between gap-8">
             <div class="space-y-4 text-center lg:text-left">
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-slate-950 uppercase">Official Pamphlet</span>
-              <h3 class="text-3xl font-extrabold font-heading text-white">PROJECTVERSE Student Partner Brochure</h3>
+              <h3 class="text-3xl font-extrabold font-heading text-white">GSK PROJECTVERSE Student Partner Brochure</h3>
               <p class="text-slate-300 text-sm max-w-xl leading-relaxed">
                 Check our official brochure for complete course breakdown (B.Tech, M.Tech, MCA, BCA, B.Sc, M.Sc), full domain details, contact hotlines, and 100% working project guarantee.
               </p>
@@ -791,14 +791,14 @@ const app = {
                 <button onclick="app.openPosterModal()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg transition">
                   View Full Size Poster
                 </button>
-                <a href="/uploads/poster.jpg" download="ProjectVerse_Brochure.jpg" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center gap-2 transition">
+                <a href="/uploads/poster.jpg" download="GSK_ProjectVerse_Brochure.jpg" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center gap-2 transition">
                   <i data-lucide="download" class="w-4 h-4"></i> Download Flyer
                 </a>
               </div>
             </div>
             <div class="cursor-pointer group relative flex-shrink-0" onclick="app.openPosterModal()">
               <div class="w-64 h-80 rounded-2xl overflow-hidden border-2 border-amber-400/40 shadow-2xl group-hover:scale-105 transition-transform duration-300 bg-slate-950">
-                <img src="/uploads/poster.jpg" alt="ProjectVerse Poster" class="w-full h-full object-cover">
+                <img src="/uploads/poster.jpg" alt="GSK ProjectVerse Poster" class="w-full h-full object-cover">
               </div>
               <div class="absolute inset-0 bg-cyan-500/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <span class="px-3 py-1.5 rounded-lg bg-slate-950 text-white font-bold text-xs shadow-lg">Click to Enlarge</span>
@@ -862,7 +862,7 @@ const app = {
             <div class="glass-panel p-5 rounded-xl">
               <h4 class="text-sm font-bold text-white">Will the project run without any errors on my laptop?</h4>
               <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-                Yes! Every project from PROJECTVERSE is tested and verified. We assist with dependencies installation via remote setup (AnyDesk/TeamViewer/Google Meet) or step-by-step video instructions to ensure 100% running execution.
+                Yes! Every project from GSK PROJECTVERSE is tested and verified. We assist with dependencies installation via remote setup (AnyDesk/TeamViewer/Google Meet) or step-by-step video instructions to ensure 100% running execution.
               </p>
             </div>
 
@@ -1329,7 +1329,7 @@ const app = {
                 </button>
 
                 <!-- WhatsApp Direct Chat Button -->
-                <a href="https://wa.me/917989010109?text=${encodeURIComponent(`Hi ProjectVerse, I am interested in "${project.title}". Please send me the complete demonstration video, abstract, and pricing.`)}" target="_blank" class="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
+                <a href="https://wa.me/917989010109?text=${encodeURIComponent(`Hi GSK ProjectVerse, I am interested in "${project.title}". Please send me the complete demonstration video, abstract, and pricing.`)}" target="_blank" class="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
                   <i data-lucide="message-circle" class="w-4 h-4"></i>
                   <span>Ask on WhatsApp: 7989010109</span>
                 </a>
@@ -1394,7 +1394,7 @@ const app = {
               <div class="glass-panel p-4 rounded-xl flex items-center justify-between text-xs text-slate-400">
                 <span>Share with Batchmates:</span>
                 <div class="flex items-center gap-2">
-                  <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(`Check out this final year project on ProjectVerse: ${project.title}`)}" target="_blank" class="p-2 rounded-lg bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 transition">
+                  <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(`Check out this final year project on GSK ProjectVerse: ${project.title}`)}" target="_blank" class="p-2 rounded-lg bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 transition">
                     <i data-lucide="share-2" class="w-4 h-4"></i>
                   </a>
                   <button onclick="navigator.clipboard.writeText(window.location.href); app.showToast('Project link copied to clipboard!', 'success');" class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
@@ -1554,7 +1554,7 @@ const app = {
           <div class="text-center">
             <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">About Our Platform</span>
             <h1 class="text-3xl sm:text-5xl font-black font-heading text-white mt-1">
-              About PROJECTVERSE
+              About GSK PROJECTVERSE
             </h1>
             <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl mx-auto">
               "Your Final Year. Our Responsibility. Your Success."
@@ -1563,10 +1563,10 @@ const app = {
 
           <div class="glass-panel p-8 rounded-3xl space-y-6 text-slate-300 text-sm leading-relaxed">
             <p>
-              PROJECTVERSE was founded by senior software architects, researchers, and academic mentors to eliminate the stress and confusion that college students face during their final-year capstone evaluations.
+              GSK PROJECTVERSE was founded by senior software architects, researchers, and academic mentors to eliminate the stress and confusion that college students face during their final-year capstone evaluations.
             </p>
             <p>
-              Every year, thousands of students in B.Tech, M.Tech, MCA, BCA, and B.Sc/M.Sc streams struggle with buggy downloaded code, generic templates, plagiarized documentation, and lack of viva preparation. PROJECTVERSE delivers an authentic, end-to-end partner experience: providing clean working source code, university-compliant IEEE reports, editable presentation PPTs, and rigorous viva question preparation.
+              Every year, thousands of students in B.Tech, M.Tech, MCA, BCA, and B.Sc/M.Sc streams struggle with buggy downloaded code, generic templates, plagiarized documentation, and lack of viva preparation. GSK PROJECTVERSE delivers an authentic, end-to-end partner experience: providing clean working source code, university-compliant IEEE reports, editable presentation PPTs, and rigorous viva question preparation.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800 text-center">
               <div>
@@ -1646,7 +1646,7 @@ const app = {
                     <div>
                       <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">WhatsApp Support</span>
                       <div class="text-base font-bold text-white">7989010109</div>
-                      <a href="https://wa.me/917989010109?text=Hi%20ProjectVerse%2C%20I%20want%20to%20discuss%20my%20final%20year%20project." target="_blank" class="text-xs text-emerald-400 font-semibold hover:underline">Open WhatsApp Chat &rarr;</a>
+                      <a href="https://wa.me/917989010109?text=Hi%20GSK%20ProjectVerse%2C%20I%20want%20to%20discuss%20my%20final%20year%20project." target="_blank" class="text-xs text-emerald-400 font-semibold hover:underline">Open WhatsApp Chat &rarr;</a>
                     </div>
                   </div>
 
@@ -1658,7 +1658,7 @@ const app = {
                     <div>
                       <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Email Inquiry</span>
                       <div class="text-sm font-bold text-white break-all">saikirangorle909@gmail.com</div>
-                      <a href="mailto:saikirangorle909@gmail.com?subject=Final%20Year%20Project%20Inquiry%20-%20ProjectVerse" class="text-xs text-amber-400 font-semibold hover:underline">Send Email &rarr;</a>
+                      <a href="mailto:saikirangorle909@gmail.com?subject=Final%20Year%20Project%20Inquiry%20-%20GSK%20ProjectVerse" class="text-xs text-amber-400 font-semibold hover:underline">Send Email &rarr;</a>
                     </div>
                   </div>
                 </div>
@@ -1834,7 +1834,7 @@ const app = {
             </div>
 
             <div class="flex items-center gap-2 flex-shrink-0">
-              <a href="https://wa.me/917989010109?text=${encodeURIComponent(`Hi ProjectVerse Counselor, following up on my inquiry Reference: ${inq.ref_code} for "${inq.project_title}".`)}" target="_blank" class="px-4 py-2 rounded-xl bg-[#25D366] text-white text-xs font-bold flex items-center gap-1.5 transition">
+              <a href="https://wa.me/917989010109?text=${encodeURIComponent(`Hi GSK ProjectVerse Counselor, following up on my inquiry Reference: ${inq.ref_code} for "${inq.project_title}".`)}" target="_blank" class="px-4 py-2 rounded-xl bg-[#25D366] text-white text-xs font-bold flex items-center gap-1.5 transition">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Chat on WhatsApp
               </a>
             </div>
@@ -1865,7 +1865,7 @@ const app = {
                 <i data-lucide="shield-lock" class="w-6 h-6"></i>
               </div>
               <h2 class="text-2xl font-bold font-heading text-white">Administrator Portal</h2>
-              <p class="text-xs text-slate-400 mt-1">Authorized ProjectVerse Management Only</p>
+              <p class="text-xs text-slate-400 mt-1">Authorized GSK ProjectVerse Management Only</p>
             </div>
 
             <form onsubmit="app.handleAdminLogin(event)" class="space-y-4">
@@ -1898,7 +1898,7 @@ const app = {
                 🛡️
               </div>
               <div>
-                <h1 class="text-2xl font-bold font-heading text-white">ProjectVerse Admin Control Center</h1>
+                <h1 class="text-2xl font-bold font-heading text-white">GSK ProjectVerse Admin Control Center</h1>
                 <p class="text-xs text-slate-400">Real-time Lead Collection, Project Uploads, & Business Management</p>
               </div>
             </div>
@@ -2188,7 +2188,7 @@ const app = {
     }
 
     return inquiries.map(inq => {
-      const whatsappMsg = encodeURIComponent(`Hi ${inq.student_name}, this is Saikiran from ProjectVerse regarding your inquiry (${inq.ref_code}) for "${inq.project_title}". Are you free for a quick call to discuss the source code and demonstration?`);
+      const whatsappMsg = encodeURIComponent(`Hi ${inq.student_name}, this is Saikiran from GSK ProjectVerse regarding your inquiry (${inq.ref_code}) for "${inq.project_title}". Are you free for a quick call to discuss the source code and demonstration?`);
       return `
         <tr class="hover:bg-slate-900/40 transition">
           <td class="p-3.5">
@@ -2207,7 +2207,7 @@ const app = {
                 <i data-lucide="phone" class="w-3.5 h-3.5"></i>
               </a>
               <!-- Email direct link -->
-              <a href="mailto:${inq.email}?subject=ProjectVerse%20-%20Final%20Year%20Project%20Consultation" class="p-1.5 rounded-lg bg-amber-500/20 text-amber-400 hover:bg-amber-500 hover:text-slate-950 transition" title="Email Student">
+              <a href="mailto:${inq.email}?subject=GSK%20ProjectVerse%20-%20Final%20Year%20Project%20Consultation" class="p-1.5 rounded-lg bg-amber-500/20 text-amber-400 hover:bg-amber-500 hover:text-slate-950 transition" title="Email Student">
                 <i data-lucide="mail" class="w-3.5 h-3.5"></i>
               </a>
               <span class="text-[10px] text-slate-300 ml-1 font-mono">${inq.mobile}</span>
@@ -2454,7 +2454,7 @@ const app = {
     return `
       <div class="max-w-4xl mx-auto py-16 px-4 space-y-6 text-slate-300 text-sm leading-relaxed">
         <h1 class="text-3xl font-bold font-heading text-white">Privacy Policy</h1>
-        <p>At PROJECTVERSE, we strictly protect student contact information and privacy. Any phone number, email, or college affiliation submitted through our platform is encrypted and used exclusively by our certified project mentors to assist you with your academic project, documentation, and viva guidance.</p>
+        <p>At GSK PROJECTVERSE, we strictly protect student contact information and privacy. Any phone number, email, or college affiliation submitted through our platform is encrypted and used exclusively by our certified project mentors to assist you with your academic project, documentation, and viva guidance.</p>
         <p>We do NOT sell, rent, or publicly display student personal details or contact information under any circumstances.</p>
       </div>
     `;
@@ -2464,7 +2464,7 @@ const app = {
     return `
       <div class="max-w-4xl mx-auto py-16 px-4 space-y-6 text-slate-300 text-sm leading-relaxed">
         <h1 class="text-3xl font-bold font-heading text-white">Terms & Conditions</h1>
-        <p>All projects, source codes, demonstrations, and reports provided by PROJECTVERSE are meant for academic learning, reference, and educational guidance for final year college students.</p>
+        <p>All projects, source codes, demonstrations, and reports provided by GSK PROJECTVERSE are meant for academic learning, reference, and educational guidance for final year college students.</p>
         <p>Support hotlines (7989010109) and WhatsApp counseling are available to enrolled batches to ensure successful external evaluations.</p>
       </div>
     `;
@@ -2777,7 +2777,7 @@ const app = {
       localStorage.setItem('pv_student_user', JSON.stringify(res.user));
       this.updateNavbarAuth();
       this.closeStudentAuthModal();
-      this.showToast('Account created! Welcome to ProjectVerse.', 'success');
+      this.showToast('Account created! Welcome to GSK ProjectVerse.', 'success');
       this.navigate('student-dashboard');
     } else {
       this.showToast(res?.error || 'Registration failed.', 'error');

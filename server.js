@@ -1,4 +1,4 @@
-// PROJECTVERSE - Full-Stack REST API & Static Server
+// GSK PROJECTVERSE - Full-Stack REST API & Static Server
 // High performance, zero external dependencies using native Node.js APIs
 
 const http = require('node:http');
@@ -90,7 +90,7 @@ const LEAD_NOTIFY_EMAIL = process.env.LEAD_NOTIFY_EMAIL || 'saikirangorle909@gma
 function buildLeadEmailHtml(lead) {
   const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const waMsg = encodeURIComponent(
-    `Hi ${lead.student_name}, this is ProjectVerse regarding your inquiry (${lead.ref_code}) for "${lead.project_title}".`
+    `Hi ${lead.student_name}, this is GSK ProjectVerse regarding your inquiry (${lead.ref_code}) for "${lead.project_title}".`
   );
   const waUrl = `https://wa.me/91${lead.mobile}?text=${waMsg}`;
   const submittedIst = new Date(lead.created_at || Date.now()).toLocaleString('en-IN', {
@@ -102,7 +102,7 @@ function buildLeadEmailHtml(lead) {
   return `
     <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#0b1120;color:#f1f5f9;border-radius:14px;overflow:hidden;border:1px solid #1e293b;">
       <div style="background:linear-gradient(135deg,#0891b2,#4f46e5);padding:18px 24px;">
-        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e0f2fe;font-weight:bold;">PROJECTVERSE • New Student Lead</div>
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e0f2fe;font-weight:bold;">GSK PROJECTVERSE • New Student Lead</div>
         <h2 style="margin:6px 0 0;font-size:20px;color:#ffffff;">${esc(lead.student_name)} — ${esc(lead.mobile)}</h2>
       </div>
       <div style="padding:20px 24px;">
@@ -150,7 +150,7 @@ async function sendLeadNotificationEmail(lead) {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: process.env.RESEND_FROM || 'ProjectVerse Leads <onboarding@resend.dev>',
+          from: process.env.RESEND_FROM || 'GSK ProjectVerse Leads <onboarding@resend.dev>',
           to: [LEAD_NOTIFY_EMAIL],
           reply_to: lead.email,
           subject,
@@ -181,7 +181,7 @@ async function sendLeadNotificationEmail(lead) {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          sender: { name: 'ProjectVerse Leads', email: process.env.BREVO_SENDER || LEAD_NOTIFY_EMAIL },
+          sender: { name: 'GSK ProjectVerse Leads', email: process.env.BREVO_SENDER || LEAD_NOTIFY_EMAIL },
           to: [{ email: LEAD_NOTIFY_EMAIL }],
           replyTo: { email: lead.email, name: lead.student_name },
           subject,
@@ -202,7 +202,7 @@ async function sendLeadNotificationEmail(lead) {
   // 3) Built-in zero-config FormSubmit AJAX fallback
   try {
     const waMsg = encodeURIComponent(
-      `Hi ${lead.student_name}, this is ProjectVerse regarding your inquiry (${lead.ref_code}) for "${lead.project_title}".`
+      `Hi ${lead.student_name}, this is GSK ProjectVerse regarding your inquiry (${lead.ref_code}) for "${lead.project_title}".`
     );
     const submittedIst = new Date(lead.created_at || Date.now()).toLocaleString('en-IN', {
       timeZone: 'Asia/Kolkata',
@@ -272,7 +272,7 @@ Submitted: ${inq.created_at}`;
     }).join('\n\n' + '='.repeat(40) + '\n\n');
 
     const payload = {
-      _subject: `📊 ProjectVerse: Consolidated Student Leads (${inquiries.length} Inquiries)`,
+      _subject: `📊 GSK ProjectVerse: Consolidated Student Leads (${inquiries.length} Inquiries)`,
       _captcha: 'false',
       _template: 'box',
       'Total Inquiries Count': inquiries.length,
@@ -402,7 +402,7 @@ const server = http.createServer(async (req, res) => {
         } else {
           const insertAdmin = db.prepare(`
             INSERT INTO users (name, email, phone, password_hash, role, college, course, department, year_sem, city, created_at)
-            VALUES (?, ?, ?, ?, 'admin', 'ProjectVerse Management', 'Administration', 'Director', 'Director', 'Hyderabad', ?)
+            VALUES (?, ?, ?, ?, 'admin', 'GSK ProjectVerse Management', 'Administration', 'Director', 'Director', 'Hyderabad', ?)
           `).run('Saikiran Gorle (Director & Admin)', cleanEmail, '7989010109', hashPassword(cleanPassword), new Date().toISOString());
           user = db.prepare("SELECT * FROM users WHERE id = ?").get(insertAdmin.lastInsertRowid);
         }
@@ -1024,7 +1024,7 @@ const server = http.createServer(async (req, res) => {
         email_sent: Boolean(emailResult?.sent),
         email_provider: emailResult?.provider || null,
         contact_links: {
-          whatsapp: `https://wa.me/917989010109?text=${encodeURIComponent(`Hi ProjectVerse Team!\nRef: ${ref_code}\nName: ${student_name.trim()}\nPhone: ${cleanMobile}\nProject: ${project_title || 'Final Year Project'}\nDomain: ${domain_name || 'Multi-Domain'}\nCollege: ${college.trim()}\nPlease share demo & details.`)}`,
+          whatsapp: `https://wa.me/917989010109?text=${encodeURIComponent(`Hi GSK ProjectVerse Team!\nRef: ${ref_code}\nName: ${student_name.trim()}\nPhone: ${cleanMobile}\nProject: ${project_title || 'Final Year Project'}\nDomain: ${domain_name || 'Multi-Domain'}\nCollege: ${college.trim()}\nPlease share demo & details.`)}`,
           phone: 'tel:7989010109'
         }
       });
@@ -1094,7 +1094,7 @@ const server = http.createServer(async (req, res) => {
         ].join(',') + '\r\n';
       });
 
-      return sendCsv(res, `projectverse_leads_${Date.now()}.csv`, csv);
+      return sendCsv(res, `gsk_projectverse_leads_${Date.now()}.csv`, csv);
     }
 
     // POST /api/admin/send-all-leads-email (Email all student leads digest to saikirangorle909@gmail.com)
@@ -1395,7 +1395,7 @@ function safeJsonParse(val, fallback) {
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`=======================================================`);
-  console.log(`🚀 PROJECTVERSE Server running at http://localhost:${PORT}`);
+  console.log(`🚀 GSK PROJECTVERSE Server running at http://localhost:${PORT}`);
   console.log(`👉 Admin Credentials: admin@projectverse.com / admin123`);
   console.log(`👉 Contact Hotline: 7989010109 | saikirangorle909@gmail.com`);
   console.log(`=======================================================`);

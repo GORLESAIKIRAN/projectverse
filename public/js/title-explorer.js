@@ -1,4 +1,4 @@
-// PROJECTVERSE - Interactive Project Title Explorer (1,816 Curated Titles • 20 Domains)
+// GSK PROJECTVERSE - Interactive Project Title Explorer (1,816 Curated Titles • 20 Domains)
 // Features: Grouped Domain Dropdown, Smart Search & Filters, Blueprint Preview Modal,
 // 30s Project Matcher Quiz, 5-Title Shortlist Tray, and Chained Enquiry Modal Picker.
 
@@ -163,7 +163,7 @@
       if (this.data) return this.data;
       if (this.loadingPromise) return this.loadingPromise;
 
-      this.loadingPromise = fetch('/data/pdf-projects.json?v=20261231c')
+      this.loadingPromise = fetch('/data/pdf-projects.json?v=20261231d')
         .then(r => {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
@@ -630,7 +630,7 @@
       const isHighlighted = this.state[mode].highlightId === p.id;
       const lvlCls = LEVEL_BADGE[p.level] || LEVEL_BADGE.Major;
       const waText = encodeURIComponent(
-        `Hi ProjectVerse, I selected Project #${p.id}: "${p.title}" (${dom?.name || p.domain}). Please share the abstract, working demo, PPT/report, and pricing details.`
+        `Hi GSK ProjectVerse, I selected Project #${p.id}: "${p.title}" (${dom?.name || p.domain}). Please share the abstract, working demo, PPT/report, and pricing details.`
       );
 
       return `
@@ -831,7 +831,7 @@
       const bp = this.getBlueprint(p);
       const saved = this.shortlist.includes(p.id);
       const waText = encodeURIComponent(
-        `Hi ProjectVerse, I reviewed Project Blueprint #${p.id}: "${p.title}" (${dom?.name || p.domain} • ${p.level}). Please share the complete abstract, demo video & pricing.`
+        `Hi GSK ProjectVerse, I reviewed Project Blueprint #${p.id}: "${p.title}" (${dom?.name || p.domain} • ${p.level}). Please share the complete abstract, demo video & pricing.`
       );
 
       let modal = document.getElementById('pv-modal-blueprint');
@@ -881,7 +881,7 @@
           </div>
 
           <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Included ProjectVerse Kit</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Included GSK ProjectVerse Kit</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-300">
               <div>✅ Complete tested source code</div>
               <div>✅ PPT + IEEE project report</div>
@@ -932,7 +932,7 @@
       const dom = this.domainBySlug.get(p.domain);
       const bp = this.getBlueprint(p);
       const text = [
-        `PROJECTVERSE — FINAL YEAR PROJECT TOPIC BRIEF`,
+        `GSK PROJECTVERSE — FINAL YEAR PROJECT TOPIC BRIEF`,
         `=============================================`,
         `Project ID    : #${p.id}`,
         `Project Title : ${p.title}`,
@@ -950,14 +950,14 @@
         `Sample Viva Questions:`,
         ...bp.viva.map((q, i) => `${i + 1}. ${q}`),
         ``,
-        `Contact PROJECTVERSE: WhatsApp / Call +91 7989010109`,
+        `Contact GSK PROJECTVERSE: WhatsApp / Call +91 7989010109`,
         `Portal: https://projectverse-9viu.onrender.com/`
       ].join('\n');
 
       const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `ProjectVerse_Topic_${p.id}.txt`;
+      a.download = `GSK_ProjectVerse_Topic_${p.id}.txt`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1256,7 +1256,7 @@
     },
 
     copyShortlist() {
-      const txt = `My Shortlisted Final Year Project Titles (PROJECTVERSE):\n\n${this.getShortlistText()}`;
+      const txt = `My Shortlisted Final Year Project Titles (GSK PROJECTVERSE):\n\n${this.getShortlistText()}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(() => toast('Shortlist copied! Paste it in your group or HOD mail.', 'success'));
       }
@@ -1265,7 +1265,7 @@
     sendShortlistWhatsApp() {
       if (!this.shortlist.length) return;
       const msg = encodeURIComponent(
-        `Hi ProjectVerse Team! Here are my shortlisted final year project titles:\n\n${this.getShortlistText()}\n\nPlease share abstracts, working demos, and pricing for these.`
+        `Hi GSK ProjectVerse Team! Here are my shortlisted final year project titles:\n\n${this.getShortlistText()}\n\nPlease share abstracts, working demos, and pricing for these.`
       );
       window.open(`https://wa.me/917989010109?text=${msg}`, '_blank', 'noopener');
     },
@@ -1341,7 +1341,7 @@
                 <i data-lucide="bookmark" class="w-3 h-3"></i> Guide Approval Shortlist
               </span>
               <h3 class="text-xl font-bold font-heading text-white">Your Shortlisted Project Titles</h3>
-              <p class="text-xs text-slate-400 mt-0.5">Save up to ${MAX_SHORTLIST} options to share with your team, faculty guide, or request demos from ProjectVerse.</p>
+              <p class="text-xs text-slate-400 mt-0.5">Save up to ${MAX_SHORTLIST} options to share with your team, faculty guide, or request demos from GSK ProjectVerse.</p>
             </div>
             <div id="pv-shortlist-modal-body" class="space-y-2.5 max-h-[50vh] overflow-y-auto pr-1"></div>
             <div id="pv-shortlist-modal-actions" class="flex flex-wrap gap-2 pt-3 border-t border-slate-800"></div>
