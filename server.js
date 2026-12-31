@@ -84,32 +84,156 @@ function parseJsonBody(req) {
   });
 }
 
-// Helper to dispatch lead email alerts to saikirangorle909@gmail.com
+const LEAD_NOTIFY_EMAIL = process.env.LEAD_NOTIFY_EMAIL || 'saikirangorle909@gmail.com';
+
+// Build clean HTML card email for inbox readability (no admin login needed)
+function buildLeadEmailHtml(lead) {
+  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const waMsg = encodeURIComponent(
+    `Hi ${lead.student_name}, this is ProjectVerse regarding your inquiry (${lead.ref_code}) for "${lead.project_title}".`
+  );
+  const waUrl = `https://wa.me/91${lead.mobile}?text=${waMsg}`;
+  const submittedIst = new Date(lead.created_at || Date.now()).toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    dateStyle: 'medium',
+    timeStyle: 'short'
+  });
+
+  return `
+    <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#0b1120;color:#f1f5f9;border-radius:14px;overflow:hidden;border:1px solid #1e293b;">
+      <div style="background:linear-gradient(135deg,#0891b2,#4f46e5);padding:18px 24px;">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e0f2fe;font-weight:bold;">PROJECTVERSE • New Student Lead</div>
+        <h2 style="margin:6px 0 0;font-size:20px;color:#ffffff;">${esc(lead.student_name)} — ${esc(lead.mobile)}</h2>
+      </div>
+      <div style="padding:20px 24px;">
+        <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-bottom:16px;">
+          <div style="font-size:10px;color:#38bdf8;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">Selected Project</div>
+          <div style="font-size:16px;font-weight:bold;color:#ffffff;margin-top:4px;">${esc(lead.project_title)}</div>
+          <div style="font-size:12px;color:#cbd5e1;margin-top:4px;">${esc(lead.domain_name)} &bull; ${esc(lead.category_name)} &bull; Ref: <strong style="color:#fbbf24;">${esc(lead.ref_code)}</strong></div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <tr><td style="padding:7px 0;color:#94a3b8;width:130px;">Student Name</td><td style="padding:7px 0;color:#ffffff;font-weight:bold;">${esc(lead.student_name)}</td></tr>
+          <tr><td style="padding:7px 0;color:#94a3b8;">Phone / WhatsApp</td><td style="padding:7px 0;color:#34d399;font-weight:bold;">${esc(lead.mobile)}</td></tr>
+          <tr><td style="padding:7px 0;color:#94a3b8;">Email</td><td style="padding:7px 0;color:#e2e8f0;">${esc(lead.email)}</td></tr>
+          <tr><td style="padding:7px 0;color:#94a3b8;">College</td><td style="padding:7px 0;color:#e2e8f0;">${esc(lead.college)}</td></tr>
+          <tr><td style="padding:7px 0;color:#94a3b8;">Degree &amp; Branch</td><td style="padding:7px 0;color:#e2e8f0;">${esc(lead.course)} - ${esc(lead.department)}</td></tr>
+          <tr><td style="padding:7px 0;color:#94a3b8;">City</td><td style="padding:7px 0;color:#e2e8f0;">${esc(lead.city)}</td></tr>
+          <tr><td style="padding:7px 0;color:#94a3b8;">Preferred Tech</td><td style="padding:7px 0;color:#e2e8f0;">${esc(lead.preferred_tech || 'Not specified')}</td></tr>
+          <tr><td style="padding:7px 0;color:#94a3b8;vertical-align:top;">Notes / Shortlist</td><td style="padding:7px 0;color:#e2e8f0;white-space:pre-line;">${esc(lead.additional_req || lead.message || 'None')}</td></tr>
+          <tr><td style="padding:7px 0;color:#94a3b8;">Submitted At</td><td style="padding:7px 0;color:#94a3b8;">${esc(submittedIst)} IST</td></tr>
+        </table>
+        <div style="margin-top:20px;">
+          <a href="${waUrl}" style="display:inline-block;background:#25D366;color:#ffffff;text-decoration:none;font-weight:bold;font-size:13px;padding:10px 16px;border-radius:8px;margin-right:8px;">Chat on WhatsApp</a>
+          <a href="tel:${esc(lead.mobile)}" style="display:inline-block;background:#0ea5e9;color:#082f49;text-decoration:none;font-weight:bold;font-size:13px;padding:10px 16px;border-radius:8px;">Call ${esc(lead.mobile)}</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Helper to dispatch rich lead email alerts directly to LEAD_NOTIFY_EMAIL (no admin login needed)
 async function sendLeadNotificationEmail(lead) {
+  const shortTitle = String(lead.project_title || 'General Inquiry').replace(/\s+/g, ' ').slice(0, 75);
+  const subject = `🎓 Lead: ${lead.student_name} | ${lead.mobile} | ${shortTitle}`;
+  const html = buildLeadEmailHtml(lead);
+
+  // 1) Optional Resend API (100% reliable HTML delivery if RESEND_API_KEY env var is set on Render)
+  if (process.env.RESEND_API_KEY) {
+    try {
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), 4500);
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        signal: ac.signal,
+        headers: {
+          'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: process.env.RESEND_FROM || 'ProjectVerse Leads <onboarding@resend.dev>',
+          to: [LEAD_NOTIFY_EMAIL],
+          reply_to: lead.email,
+          subject,
+          html
+        })
+      });
+      clearTimeout(timer);
+      if (r.ok) {
+        console.log(`✅ Lead email sent via Resend to ${LEAD_NOTIFY_EMAIL} (${lead.ref_code})`);
+        return { sent: true, provider: 'resend' };
+      }
+      console.warn('⚠️ Resend returned status', r.status);
+    } catch (err) {
+      console.warn('⚠️ Resend dispatch error:', err.message);
+    }
+  }
+
+  // 2) Optional Brevo API (if BREVO_API_KEY env var is set on Render)
+  if (process.env.BREVO_API_KEY) {
+    try {
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), 4500);
+      const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        signal: ac.signal,
+        headers: {
+          'api-key': process.env.BREVO_API_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          sender: { name: 'ProjectVerse Leads', email: process.env.BREVO_SENDER || LEAD_NOTIFY_EMAIL },
+          to: [{ email: LEAD_NOTIFY_EMAIL }],
+          replyTo: { email: lead.email, name: lead.student_name },
+          subject,
+          htmlContent: html
+        })
+      });
+      clearTimeout(timer);
+      if (r.ok) {
+        console.log(`✅ Lead email sent via Brevo to ${LEAD_NOTIFY_EMAIL} (${lead.ref_code})`);
+        return { sent: true, provider: 'brevo' };
+      }
+      console.warn('⚠️ Brevo returned status', r.status);
+    } catch (err) {
+      console.warn('⚠️ Brevo dispatch error:', err.message);
+    }
+  }
+
+  // 3) Built-in zero-config FormSubmit AJAX fallback
   try {
+    const waMsg = encodeURIComponent(
+      `Hi ${lead.student_name}, this is ProjectVerse regarding your inquiry (${lead.ref_code}) for "${lead.project_title}".`
+    );
+    const submittedIst = new Date(lead.created_at || Date.now()).toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    });
     const payload = {
-      _subject: `🎯 New Student Project Lead: ${lead.student_name} (${lead.ref_code})`,
+      _subject: subject,
+      _replyto: lead.email,
       _captcha: 'false',
       _template: 'table',
-      'Reference Code': lead.ref_code,
-      'Student Name': lead.student_name,
-      'Mobile Number': lead.mobile,
-      'WhatsApp Direct': `https://wa.me/91${lead.mobile}`,
-      'Email Address': lead.email,
-      'College Name': lead.college,
-      'Degree & Branch': `${lead.course} - ${lead.department}`,
-      'City': lead.city,
-      'Target Project': lead.project_title,
-      'Domain': lead.domain_name,
-      'Category': lead.category_name,
-      'Preferred Tech': lead.preferred_tech || 'None specified',
-      'Custom Requirements': lead.additional_req || 'None',
-      'Student Message': lead.message || 'None',
-      'Submitted At': lead.created_at
+      '1. Student Name': lead.student_name,
+      '2. Phone / WhatsApp': lead.mobile,
+      '3. Quick WhatsApp Reply': `https://wa.me/91${lead.mobile}?text=${waMsg}`,
+      '4. Selected Project': lead.project_title,
+      '5. Domain & Category': `${lead.domain_name} | ${lead.category_name}`,
+      '6. Email Address': lead.email,
+      '7. College Name': lead.college,
+      '8. Degree & Branch': `${lead.course} - ${lead.department}`,
+      '9. City': lead.city,
+      '10. Preferred Tech': lead.preferred_tech || 'Not specified',
+      '11. Notes / Shortlist': lead.additional_req || lead.message || 'None',
+      '12. Reference Code': lead.ref_code,
+      '13. Submitted At (IST)': submittedIst
     };
 
-    fetch('https://formsubmit.co/ajax/saikirangorle909@gmail.com', {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 4500);
+    const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(LEAD_NOTIFY_EMAIL)}`, {
       method: 'POST',
+      signal: ac.signal,
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
@@ -117,13 +241,19 @@ async function sendLeadNotificationEmail(lead) {
         'Referer': 'https://projectverse-9viu.onrender.com/'
       },
       body: JSON.stringify(payload)
-    }).then(r => r.json()).then(data => {
-      console.log('✅ Lead alert email sent to saikirangorle909@gmail.com:', data?.message || 'Delivered');
-    }).catch(err => {
-      console.warn('⚠️ Lead email dispatch notice:', err.message);
     });
+    clearTimeout(timer);
+    const data = await r.json().catch(() => ({}));
+    const ok = r.ok && (data.success === 'true' || data.success === true);
+    if (ok) {
+      console.log(`✅ Lead alert email sent via FormSubmit to ${LEAD_NOTIFY_EMAIL}:`, data?.message || 'Delivered');
+      return { sent: true, provider: 'formsubmit', message: data?.message };
+    }
+    console.warn('⚠️ FormSubmit response:', r.status, data?.message || '');
+    return { sent: false, provider: 'formsubmit', detail: data?.message || `HTTP ${r.status}` };
   } catch (err) {
     console.warn('⚠️ Lead email dispatch error:', err.message);
+    return { sent: false, provider: 'formsubmit', detail: err.message };
   }
 }
 
@@ -861,8 +991,8 @@ const server = http.createServer(async (req, res) => {
 
       const inqId = Number(insert.lastInsertRowid);
 
-      // Dispatch lead email notification to admin saikirangorle909@gmail.com
-      sendLeadNotificationEmail({
+      // Dispatch lead email notification to admin saikirangorle909@gmail.com (awaited with 4.5s timeout)
+      const emailResult = await sendLeadNotificationEmail({
         ref_code,
         student_name: student_name.trim(),
         mobile: cleanMobile,
@@ -883,16 +1013,18 @@ const server = http.createServer(async (req, res) => {
       // Log activity
       db.prepare(`
         INSERT INTO inquiry_logs (inquiry_id, action, note, performed_by, created_at)
-        VALUES (?, 'Created', 'Student submitted interest through web platform', 'Student', ?)
-      `).run(inqId, now);
+        VALUES (?, 'Created', ?, 'Student', ?)
+      `).run(inqId, `Student submitted interest via web platform (Email: ${emailResult?.sent ? 'sent via ' + emailResult.provider : 'fallback needed'})`, now);
 
       return sendJson(res, 201, {
         success: true,
         message: 'Thank You! Your Interest Has Been Successfully Submitted. Our Team Will Contact You Soon.',
         ref_code,
         inquiry_id: inqId,
+        email_sent: Boolean(emailResult?.sent),
+        email_provider: emailResult?.provider || null,
         contact_links: {
-          whatsapp: `https://wa.me/917989010109?text=${encodeURIComponent(`Hi ProjectVerse Team, I have submitted my project interest with Reference: ${ref_code} for "${project_title || 'Final Year Project'}". Please connect with me.`)}`,
+          whatsapp: `https://wa.me/917989010109?text=${encodeURIComponent(`Hi ProjectVerse Team!\nRef: ${ref_code}\nName: ${student_name.trim()}\nPhone: ${cleanMobile}\nProject: ${project_title || 'Final Year Project'}\nDomain: ${domain_name || 'Multi-Domain'}\nCollege: ${college.trim()}\nPlease share demo & details.`)}`,
           phone: 'tel:7989010109'
         }
       });

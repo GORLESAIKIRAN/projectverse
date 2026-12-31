@@ -2548,33 +2548,36 @@ const app = {
     btn.innerHTML = `Submit Project Interest Now`;
 
     if (res && res.success) {
-      // Direct client-side dispatch to saikirangorle909@gmail.com
-      fetch('https://formsubmit.co/ajax/saikirangorle909@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          _subject: `🎯 New Student Project Interest: ${payload.student_name} (${res.ref_code})`,
-          _captcha: 'false',
-          _template: 'table',
-          'Reference Code': res.ref_code,
-          'Student Name': payload.student_name,
-          'Mobile': payload.mobile,
-          'WhatsApp Link': `https://wa.me/91${payload.mobile}`,
-          'Email': payload.email,
-          'College': payload.college,
-          'Course & Dept': `${payload.course} - ${payload.department}`,
-          'City': payload.city,
-          'Target Project': payload.project_title,
-          'Domain': payload.domain_name,
-          'Category': payload.category_name,
-          'Preferred Tech': payload.preferred_tech || 'None',
-          'Additional Requirements': payload.additional_req || 'None',
-          'Submitted At': new Date().toLocaleString()
-        })
-      }).catch(err => console.log('Client-side email dispatch note:', err));
+      // Client-side backup dispatch ONLY if server email was not confirmed sent (avoids duplicate emails)
+      if (!res.email_sent) {
+        const shortTitle = String(payload.project_title || 'General Inquiry').replace(/\s+/g, ' ').slice(0, 75);
+        fetch('https://formsubmit.co/ajax/saikirangorle909@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `🎓 Lead: ${payload.student_name} | ${payload.mobile} | ${shortTitle}`,
+            _replyto: payload.email,
+            _captcha: 'false',
+            _template: 'table',
+            '1. Student Name': payload.student_name,
+            '2. Phone / WhatsApp': payload.mobile,
+            '3. Quick WhatsApp Reply': `https://wa.me/91${payload.mobile}`,
+            '4. Selected Project': payload.project_title,
+            '5. Domain & Category': `${payload.domain_name} | ${payload.category_name}`,
+            '6. Email Address': payload.email,
+            '7. College Name': payload.college,
+            '8. Course & Dept': `${payload.course} - ${payload.department}`,
+            '9. City': payload.city,
+            '10. Preferred Tech': payload.preferred_tech || 'Not specified',
+            '11. Notes / Shortlist': payload.additional_req || 'None',
+            '12. Reference Code': res.ref_code,
+            '13. Submitted At': new Date().toLocaleString('en-IN')
+          })
+        }).catch(err => console.log('Client-side email dispatch note:', err));
+      }
 
       document.getElementById('interest-form').classList.add('hidden');
       document.getElementById('interest-success').classList.remove('hidden');
@@ -2615,28 +2618,31 @@ const app = {
     });
 
     if (res && res.success) {
-      // Direct client-side dispatch to saikirangorle909@gmail.com
-      fetch('https://formsubmit.co/ajax/saikirangorle909@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          _subject: `📩 Contact Page Message: ${payload.student_name} (${res.ref_code})`,
-          _captcha: 'false',
-          _template: 'table',
-          'Reference Code': res.ref_code,
-          'Name': payload.student_name,
-          'Mobile': payload.mobile,
-          'WhatsApp Link': `https://wa.me/91${payload.mobile}`,
-          'Email': payload.email,
-          'College': payload.college,
-          'Domain': payload.domain_name,
-          'Message': payload.message,
-          'Submitted At': new Date().toLocaleString()
-        })
-      }).catch(err => console.log('Client-side email dispatch note:', err));
+      // Client-side backup dispatch ONLY if server email was not confirmed sent (avoids duplicate emails)
+      if (!res.email_sent) {
+        fetch('https://formsubmit.co/ajax/saikirangorle909@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `🎓 Contact Lead: ${payload.student_name} | ${payload.mobile} | ${payload.domain_name}`,
+            _replyto: payload.email,
+            _captcha: 'false',
+            _template: 'table',
+            '1. Student Name': payload.student_name,
+            '2. Phone / WhatsApp': payload.mobile,
+            '3. Quick WhatsApp Reply': `https://wa.me/91${payload.mobile}`,
+            '4. Domain': payload.domain_name,
+            '5. Email': payload.email,
+            '6. College': payload.college,
+            '7. Message': payload.message,
+            '8. Reference Code': res.ref_code,
+            '9. Submitted At': new Date().toLocaleString('en-IN')
+          })
+        }).catch(err => console.log('Client-side email dispatch note:', err));
+      }
 
       this.showToast('Thank you! Your message has been sent. Reference: ' + res.ref_code, 'success');
       e.target.reset();
